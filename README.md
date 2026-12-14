@@ -35,6 +35,8 @@ Production configuration, UI stylesheets, Zen mods, extensions, and macOS native
    - `zen-translate-page@local.xpi`: Instant English translation via native `TranslationsParent`.
    - `zen-native-emoji@local.xpi`: macOS native emoji picker integration.
    - `zen-google-fix@local.xpi`: Voice recording, layout, and compatibility patches for Google Web Apps.
+   - `{c2c003ee-bd69-42a2-b0e9-6f34222cb046}.xpi`: Auto Tab Discard for background tab memory management.
+   - `{dd3d7613-0246-469d-bc65-2a3cc1668adc}.xpi`: Block Site for blocking distracting websites.
 
 7. **Edge-to-Edge Web Canvas:**
    - Zero element separation and zero padding across top, bottom, and right window boundaries.
@@ -83,6 +85,8 @@ zen-browser-config/
 │   ├── zen-google-fix@local.xpi                # Google Web Apps & Voice input patches
 │   ├── zen-native-emoji@local.xpi              # Native Emoji picker context menu integration
 │   ├── zen-translate-page@local.xpi            # Direct English translation via native engine
+│   ├── {c2c003ee-bd69-42a2-b0e9-6f34222cb046}.xpi # Auto Tab Discard
+│   ├── {dd3d7613-0246-469d-bc65-2a3cc1668adc}.xpi # Block Site
 │   └── [source dirs...]                        # Unpacked sources for custom extensions
 ├── native-hosts/
 │   ├── bin/zen-native-emoji        # Python bridge for macOS emoji picker
