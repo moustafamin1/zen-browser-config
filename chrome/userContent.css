@@ -1,7 +1,170 @@
+@-moz-document domain(notion.com), domain(notion.so), domain(notion.site) {
+  @media (max-width: 768px) {
+    .notion-frame,
+    .notion-scroller {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    /* Force Notion's CSS Grid layout to 16px left/right margins and full remaining width */
+    .layout,
+    .layout[class*="layout-"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      --margin-width: 16px !important;
+      --margin-left-width: 16px !important;
+      --margin-right-width: 16px !important;
+      --content-width: minmax(0, 1fr) !important;
+      grid-template-columns: [full-start] 16px [content-start] minmax(0, 1fr) [content-end] 16px [full-end] !important;
+    }
+
+    /* Ensure content containers fill the grid track without extra padding */
+    .layout-content,
+    .layout-full,
+    .layout-nested-grid,
+    .notion-page-content,
+    .notion-page-controls {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      padding-inline: 0 !important;
+    }
+
+    /* Ensure block wrappers inside flex-start .notion-page-content span full width */
+    .notion-page-content > div,
+    .notion-selectable {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* Legacy inline-padded containers */
+    .notion-frame [style*="calc(96px"] {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+    }
+  }
+}
+
 /* Dark canvas for empty/initial loading documents */
 @-moz-document url("about:blank") {
   html,
   body {
     background-color: #000000 !important;
+  }
+}
+
+/* Google Calendar (compact sidebar mode): clean edge-to-edge day column */
+@-moz-document domain(calendar.google.com) {
+  @media (max-width: 240px) {
+    /* 1. Clip only the left time gutter (~66px); keep event cards untrimmed & responsive */
+    html {
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+      height: 100vh !important;
+      scrollbar-width: none !important;
+    }
+
+    body {
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: auto !important;
+      width: calc(100vw + clamp(0px, 240px - 100vw, 66px)) !important;
+      height: 100vh !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: translateZ(0) !important;
+      scrollbar-width: none !important;
+    }
+
+    /* 2. Hide clipped top bar, floating "+" create sliver, and right side panel rail ("<") */
+    header[role="banner"],
+    #gb,
+    [role="complementary"],
+    .companion-collapser-button-container,
+    button[aria-label*="side panel" i],
+    [role="button"][aria-label*="Create" i],
+    button[aria-label*="Create" i] {
+      display: none !important;
+    }
+
+    /* 3. Pin [role="main"] edge-to-edge; push remaining 16px right strip off-screen */
+    [role="main"] {
+      position: fixed !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      right: -16px !important;
+      width: calc(100% + 16px) !important;
+      height: 100% !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-sizing: border-box !important;
+      z-index: 1 !important;
+    }
+
+    /* 4. Hide scrollbars & ghost scrollbar gutters (don't reset gridcell borders/radius/margins!) */
+    *,
+    *::before,
+    *::after {
+      scrollbar-width: none !important;
+      scrollbar-gutter: auto !important;
+    }
+
+    /* 5. Stretch non-overlapping event chips flush to the right edge */
+    [data-eventchip][style*="calc(100%"],
+    [data-eventchip][style*="width: 100%"],
+    [data-eventid][style*="calc(100%"],
+    [data-eventid][style*="width: 100%"] {
+      width: 100% !important;
+      right: 0 !important;
+      max-width: 100% !important;
+    }
+
+    /* 6. Compact event chips: tighter padding & crisp readable type */
+    [data-eventchip],
+    [data-eventid] {
+      border-radius: 4px !important;
+      padding: 2px 3px !important;
+      font-size: 11px !important;
+      line-height: 1.2 !important;
+      box-sizing: border-box !important;
+    }
+
+    [data-eventchip] *,
+    [data-eventid] * {
+      font-size: inherit !important;
+      line-height: inherit !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+}
+
+/* Side View default landing page: empty grey screen */
+@-moz-document url-prefix("moz-extension://28cd2268-3dfd-4fd5-a4d8-ed2c0ceb0bde/sidebar.html") {
+  html,
+  body {
+    background: #1e1e1e !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #landing-panel {
+    display: none !important;
   }
 }
