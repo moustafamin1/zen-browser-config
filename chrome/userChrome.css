@@ -337,3 +337,11 @@
   corner-shape: unset !important;
   margin: 0px !important;
 }
+
+/* Prevent blank white flash while tabs/pages load */
+#tabbrowser-tabpanels,
+#tabbrowser-tabbox .browserSidebarContainer,
+browser[type="content"],
+browser[transparent="true"] {
+  background-color: #000000 !important;
+}

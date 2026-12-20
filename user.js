@@ -114,3 +114,9 @@ user_pref("experiments.enabled", false);
 // --- 12. Network & Prefetch Optimization ---
 // Prevent background speculative pre-fetching of unclicked links
 user_pref("network.prefetch-next", false);
+
+// --- 13. Dark Loading Canvas (Prevent White Flash) ---
+user_pref("browser.display.background_color", "#000000");
+user_pref("browser.display.background_color.dark", "#000000");
+user_pref("browser.in-content.dark-mode", true);
+user_pref("ui.systemUsesDarkTheme", 1);

@@ -55,6 +55,14 @@ fi
 cp "$SCRIPT_DIR/chrome/userChrome.css" "$TARGET_PROFILE/chrome/userChrome.css"
 echo "   ✅ userChrome.css installed."
 
+if [ -f "$SCRIPT_DIR/chrome/userContent.css" ]; then
+  if [ -f "$TARGET_PROFILE/chrome/userContent.css" ]; then
+    cp "$TARGET_PROFILE/chrome/userContent.css" "$TARGET_PROFILE/chrome/userContent.css.backup.$(date +%s)"
+  fi
+  cp "$SCRIPT_DIR/chrome/userContent.css" "$TARGET_PROFILE/chrome/userContent.css"
+  echo "   ✅ userContent.css installed."
+fi
+
 if [ -f "$SCRIPT_DIR/chrome/zen-themes.css" ]; then
   cp "$SCRIPT_DIR/chrome/zen-themes.css" "$TARGET_PROFILE/chrome/zen-themes.css"
   echo "   ✅ zen-themes.css installed."

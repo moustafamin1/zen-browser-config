@@ -1,0 +1,7 @@
+/* Dark canvas for empty/initial loading documents */
+@-moz-document url("about:blank") {
+  html,
+  body {
+    background-color: #000000 !important;
+  }
+}
