@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Selection to Google Calendar",
+  "version": "1.5",
+  "description": "Select text or activate a TickTick task and press Ctrl+A (outside inputs) or right-click to instantly create a 30-minute Google Calendar event.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "selection-to-gcal@local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "tabHide"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "js": ["gcal-autosave.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -338,7 +338,7 @@
   margin: 0px !important;
 }
 
-/* Side View / extension sidebar: min-width 97px, header moved to footer, arrow-only menu */
+/* Side View / extension sidebar: min-width 97px, compact header with arrow-only menu */
 #sidebar-box:not([hidden]) {
   display: flex !important;
   flex-direction: column !important;
@@ -361,12 +361,12 @@
 
 #sidebar-header,
 #sidebar-panel-header {
-  order: 2 !important;
+  order: 0 !important;
   min-width: 0px !important;
   max-width: none !important;
   padding: 2px 6px !important;
-  border-bottom: none !important;
-  border-top: 1px solid var(--sidebar-border-color, rgba(127, 127, 127, 0.25)) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--sidebar-border-color, rgba(127, 127, 127, 0.25)) !important;
   overflow: hidden !important;
 }
 
